@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💜</title>
+
+<!-- Laurel-style font -->
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #3a0066, #140022, #050008);
+  overflow:hidden;
+  color:white;
+}
+
+/* 🌟 STARS */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:blink 2s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:0}
+  50%{opacity:1}
+}
+
+/* 💖 FLOATING HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp linear infinite;
+  opacity:0.8;
+}
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:0.9}
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* 📜 CONTENT */
+.container{
+  position:fixed;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* 💗 HEADING (DOUBLE SIZE + LAUREL) */
+.title{
+  margin-top:120px;
+  font-family:'Libre Baskerville', serif;
+  font-size:54px;               
+  font-weight:700;
+  color:#ff7abf;
+}
+
+/* 💬 MESSAGE */
+.message{
+  margin-top:40px;
+  max-width:90%;
+  font-family:'Libre Baskerville', serif;
+  font-size:18px;
+  line-height:1.8;
+  color:#ffd1e8;
+  white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="title">Thanks coming into my life</div>
+  <div class="message" id="message"></div>
+</div>
+
+<script>
+/* 🌟 STARS */
+for(let i=0;i<200;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(s);
+}
+
+/* 💖 FLOATING HEARTS */
+const hearts=["💜","💖","💞","❤️","😘","🫂"];
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(18+Math.random()*12)+"px";
+  h.style.animationDuration=(6+Math.random()*4)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+},400);
+
+/* ✍️ WORD-BY-WORD MESSAGE */
+const text = `Happy 22nd B'day Akki 💜 Thank you for your love and care 💖 
+You are the only person who understands me without any judgement ,
+you always stand by my side in highs and lows 🫂 .
+
+I really love the way you are ❤️
+I hope this year brings you lots of love and happiness 💖
+I will always be there for you 😘
+Thank you for your trust and friendship 💜
+
+"You are more than a friend to me ,
+you are like a sister" 💞
+
+Once again Happyy Happyyy Birthdayy my girll ❤️😘`;
+
+const words = text.split(" ");
+let i=0;
+const msg=document.getElementById("message");
+
+function typeWord(){
+  if(i < words.length){
+    msg.innerHTML += words[i] + " ";
+    i++;
+    setTimeout(typeWord, 200);
+  }
+}
+typeWord();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something Is Waiting</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at center,#2b0040,#0b0015);
+  font-family:'Gabriola','Segoe Script','Comic Sans MS',cursive;
+  color:white;
+  overflow:hidden;
+}
+
+/* 🌟 STARS */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0;
+  animation:blink 1.6s infinite;
+}
+@keyframes blink{
+  0%,100%{opacity:0}
+  50%{opacity:1}
+}
+
+/* ===== CENTER WRAPPER ===== */
+.main{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ===== PHASE 1 ===== */
+.center{
+  text-align:center;
+  transition:opacity 1s ease;
+}
+
+/* TEXT */
+.heading{
+  font-size:28px;
+  font-weight:bold;
+  color:#e6e1f0;
+}
+.sub{
+  font-size:24px;
+  font-weight:bold;
+  color:#c7b6ff;
+  opacity:.8;
+  margin-top:6px;
+}
+.tap{
+  font-size:24px;
+  margin:24px 0 14px;
+}
+
+/* SAFE HEARTBEAT (FOR TEXT/BUTTONS ONLY) */
+@keyframes heartbeat{
+  0%{transform:scale(1)}
+  30%{transform:scale(1.08)}
+  60%{transform:scale(1)}
+}
+
+/* CARDS */
+.cards{
+  position:relative;
+  width:150px;
+  height:180px;
+  margin:auto;
+}
+.card{
+  position:absolute;
+  width:130px;
+  height:160px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:22px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:transform .8s ease,opacity .8s ease;
+}
+.card.stress{background:#ffd1e8;color:black;z-index:3}
+.card.bad{background:#ffe5b4;color:black;z-index:2;transform:translate(10px,10px)}
+.card.distance{background:#e6d9ff;color:black;z-index:1;transform:translate(20px,20px)}
+
+.card.fly{
+  transform:translate(260px,-320px) rotate(25deg);
+  opacity:0;
+  pointer-events:none;
+}
+
+/* CRACKER */
+#cracker{
+  position:fixed;
+  bottom:-160px;
+  left:50%;
+  transform:translateX(-50%);
+  width:6px;
+  height:160px;
+  background:linear-gradient(#ff69b4,transparent);
+  display:none;
+  animation:shoot 1.6s ease-out forwards;
+}
+@keyframes shoot{to{bottom:50%}}
+
+/* 💗 PINK NEON SPARKS */
+.spark{
+  position:fixed;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#ff4da6;
+  animation:explode 1.8s ease-out forwards;
+}
+@keyframes explode{
+  from{opacity:1;transform:scale(.5)}
+  to{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}
+}
+
+/* ===================== */
+/* 🎁 GIFT — ABSOLUTELY FIXED */
+/* ===================== */
+#giftWrapper{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%, -50%);
+  display:none;
+}
+
+/* ONLY THIS INNER ELEMENT ANIMATES */
+#giftInner{
+  font-size:120px; /* BIG */
+  cursor:pointer;
+  animation:heartbeat 1.2s infinite;
+}
+
+/* 🎫 TICKET */
+#ticketWrap{
+  position:fixed;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  opacity:0;
+  transition:opacity 1.4s ease;
+}
+
+.ticket{
+  position:relative;
+  width:360px;
+  max-width:90vw;
+  height:120px;
+  background:linear-gradient(90deg,#f7d774,#ffd84d,#e6c15a);
+  border-radius:10px;
+  color:#4a2e00;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:16px 24px;
+  font-size:22px;
+}
+
+/* ticket cuts */
+.ticket::before,
+.ticket::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:26px;
+  height:26px;
+  background:#0b0015;
+  border-radius:50%;
+  transform:translateY(-50%);
+}
+.ticket::before{left:-13px}
+.ticket::after{right:-13px}
+
+.perf{
+  position:absolute;
+  right:55px;
+  top:15px;
+  height:90px;
+  border-left:2px dashed rgba(255,255,255,.6);
+}
+
+.tag{
+  position:absolute;
+  top:-16px;
+  left:18px;
+  background:#e6b84d;
+  padding:4px 12px;
+  font-size:14px;
+  font-weight:bold;
+  transform:rotate(-12deg);
+  border-radius:4px;
+}
+
+/* 💗 CLAIM BUTTON */
+#claim{
+  display:none;
+  margin-top:22px;
+  padding:12px 28px;
+  font-size:20px;
+  border:none;
+  border-radius:50px;
+  background:#ff4da6;
+  color:white;
+  box-shadow:0 0 14px #ff4da6,0 0 28px #ff9fd0;
+  animation:heartbeat 1.2s infinite;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main">
+  <div class="center" id="phase1">
+    <div class="heading">SOMETHING IS WAITING FOR YOU</div>
+    <div class="sub">TAP THE LITTLE DISTRACTIONS ASIDE</div>
+    <div class="tap">Tap on cards 💗</div>
+
+    <div class="cards">
+      <div class="card stress">Stress</div>
+      <div class="card bad">Bad Days</div>
+      <div class="card distance">Distance</div>
+    </div>
+  </div>
+</div>
+
+<div id="cracker"></div>
+
+<!-- FIXED GIFT -->
+<div id="giftWrapper">
+  <div id="giftInner">🎁</div>
+</div>
+
+<div id="ticketWrap">
+  <div class="ticket">
+    <div class="tag">TICKET</div>
+    <div class="perf"></div>
+    <div><b>🎫 GOLDEN TICKET</b></div>
+    <div>Unlimited Friendship, Love & Smiles</div>
+    <div>No Expiry Date</div>
+  </div>
+  <button id="claim" onclick="location.href='page3.html'">
+    Claim Ticket 💗
+  </button>
+</div>
+
+<script>
+/* STARS */
+for(let i=0;i<220;i++){
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.top=Math.random()*100+"%";
+  s.style.left=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*2+"s";
+  document.body.appendChild(s);
+}
+
+/* CARD LOGIC */
+const cards=document.querySelectorAll(".card");
+let index=0;
+
+cards.forEach((card,i)=>{
+  card.addEventListener("click",()=>{
+    if(i!==index) return;
+    card.classList.add("fly");
+    index++;
+    setTimeout(()=>card.style.display="none",700);
+    if(index===3) setTimeout(startBlast,900);
+  });
+});
+
+/* BLAST FLOW */
+function startBlast(){
+  document.getElementById("phase1").style.opacity=0;
+  setTimeout(()=>{
+    document.getElementById("phase1").style.display="none";
+    const cracker=document.getElementById("cracker");
+    cracker.style.display="block";
+
+    setTimeout(()=>{
+      cracker.style.display="none";
+      blast();
+      setTimeout(showGift,900);
+    },1600);
+  },800);
+}
+
+function blast(){
+  for(let i=0;i<240;i++){
+    const sp=document.createElement("div");
+    sp.className="spark";
+    sp.style.left="50%";
+    sp.style.top="50%";
+    const a=Math.random()*Math.PI*2;
+    const r=Math.random()*420;
+    sp.style.setProperty("--x",Math.cos(a)*r+"px");
+    sp.style.setProperty("--y",Math.sin(a)*r+"px");
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(),1800);
+  }
+}
+
+/* SHOW GIFT — NO MOVEMENT */
+function showGift(){
+  document.getElementById("giftWrapper").style.display="block";
+}
+
+/* GIFT → TICKET */
+document.getElementById("giftInner").onclick=()=>{
+  document.getElementById("giftWrapper").style.display="none";
+  const tw=document.getElementById("ticketWrap");
+  tw.style.display="flex";
+  setTimeout(()=>tw.style.opacity=1,100);
+  setTimeout(()=>document.getElementById("claim").style.display="block",600);
+};
+</script>
+
+</body>
+</html>
